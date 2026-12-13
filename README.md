@@ -21,12 +21,13 @@ Mode online memerlukan server WebSocket Node.js yang berjalan terpisah dari host
 
 Pemain pertama memilih **Buat room** dan membagikan kode yang muncul. Pemain kedua memilih **Gabung dengan kode**.
 
-Untuk hosting publik, deploy `server/` sebagai layanan Node.js yang mendukung WebSocket, misalnya Render:
-1. Buat Web Service dengan Root Directory `server/`, Build Command `npm install`, dan Start Command `npm start`.
-2. Atur environment variable `ALLOWED_ORIGINS` ke origin situs frontend, misalnya `https://nama-game.netlify.app`.
-3. Ganti nilai `window.STICKMAN_ONLINE_SERVER` di `js/online-config.js` dengan URL publik backend, lalu deploy ulang frontend.
+Untuk hosting publik dengan Fly.io:
+1. Ubah nilai `app` di `server/fly.toml` menjadi nama aplikasi unik, lalu pasang dan login ke `flyctl`.
+2. Dari folder `server/`, jalankan `fly launch --no-deploy`, lalu `fly secrets set ALLOWED_ORIGINS=https://nama-game.netlify.app` (ganti dengan origin frontend; tanpa path atau garis miring di akhir).
+3. Jalankan `fly deploy`, lalu cek `https://NAMA-APP.fly.dev/health`.
+4. Ganti `window.STICKMAN_ONLINE_SERVER` di `js/online-config.js` dengan `https://NAMA-APP.fly.dev`, lalu deploy ulang frontend.
 
-Gunakan URL backend `https://`; game akan menyambung lewat WebSocket aman (`wss://`). Sinkronisasi ini ditujukan untuk pertandingan santai; koneksi berlatensi tinggi dapat terasa lambat.
+Konfigurasi menjaga satu mesin tetap aktif agar room di memori tetap tersedia; penggunaan mesin Fly.io dapat dikenai biaya. Gunakan URL backend `https://`; game akan menyambung lewat WebSocket aman (`wss://`). Sinkronisasi ini ditujukan untuk pertandingan santai; koneksi berlatensi tinggi dapat terasa lambat.
 
 ## Mode
 - Solo vs CPU (mudah)

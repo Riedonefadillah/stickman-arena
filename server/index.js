@@ -10,7 +10,7 @@ const FRAME_INTERVAL = 1000 / 60;
 const INPUT_ACTIONS = ["left", "right", "jump", "punch", "kick", "special", "block"];
 const PRESS_ACTIONS = new Set(["jump", "punch", "kick", "special"]);
 const allowedOrigins = new Set(
-    (process.env.ALLOWED_ORIGINS || "http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000")
+    (process.env.ALLOWED_ORIGINS || "https://statuesque-bombolone-c13327.netlify.app")
         .split(",")
         .map(origin => origin.trim())
         .filter(Boolean)
