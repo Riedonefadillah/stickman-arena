@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stickman Arena</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <main class="game-container">
+        <section class="login-screen" id="loginScreen">
+            <div class="login-card">
+                <p class="login-eyebrow">WELCOME TO THE ARENA</p>
+                <h1>STICKMAN <span>ARENA</span></h1>
+                <p class="login-subtitle">2D FIGHTING GAME <i></i> BEST OF 3</p>
+
+                <form id="loginForm">
+                    <label class="field-label" for="playerName">NAMA PETARUNG</label>
+                    <input id="playerName" name="playerName" type="text" maxlength="16"
+                        autocomplete="nickname" placeholder="Masukkan nama kamu" required>
+
+                    <div class="field-group" id="opponentField" hidden>
+                        <label class="field-label" for="opponentName">NAMA PLAYER 2</label>
+                        <input id="opponentName" name="opponentName" type="text" maxlength="16"
+                            autocomplete="off" placeholder="Nama temanmu">
+                    </div>
+
+                    <fieldset class="mode-picker">
+                        <legend>PILIH MODE PERTANDINGAN</legend>
+                        <label class="mode-option">
+                            <input type="radio" name="mode" value="cpu0" checked>
+                            <span class="mode-number">01</span>
+                            <span class="mode-copy"><strong>SOLO</strong><small>CPU MUDAH</small></span>
+                            <span class="mode-mark" aria-hidden="true"></span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="mode" value="cpu1">
+                            <span class="mode-number">02</span>
+                            <span class="mode-copy"><strong>SOLO</strong><small>CPU SULIT</small></span>
+                            <span class="mode-mark" aria-hidden="true"></span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="mode" value="pvp">
+                            <span class="mode-number">03</span>
+                            <span class="mode-copy"><strong>DUA PEMAIN</strong><small>LOKAL / SATU KEYBOARD</small></span>
+                            <span class="mode-mark" aria-hidden="true"></span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="mode" value="online">
+                            <span class="mode-number">04</span>
+                            <span class="mode-copy"><strong>ONLINE</strong><small>MAIN DENGAN TEMAN</small></span>
+                            <span class="mode-mark" aria-hidden="true"></span>
+                        </label>
+                    </fieldset>
+
+                    <div class="online-options" id="onlineOptions" hidden>
+                        <fieldset class="online-actions">
+                            <legend>AKSI ROOM</legend>
+                            <label><input type="radio" name="onlineAction" value="create" checked> Buat room baru</label>
+                            <label><input type="radio" name="onlineAction" value="join"> Gabung dengan kode</label>
+                        </fieldset>
+                        <div id="roomCodeField" hidden>
+                            <label class="field-label" for="roomCode">KODE ROOM</label>
+                            <input id="roomCode" name="roomCode" type="text" maxlength="6"
+                                pattern="[A-Za-z0-9]{6}" autocomplete="off" placeholder="Contoh: A1B2C3">
+                        </div>
+                        <p class="login-note">Keduanya harus membuka game online pada waktu yang sama.</p>
+                        <p class="online-error" id="onlineError" role="alert" hidden></p>
+                    </div>
+
+                    <button class="start-button" type="submit">MASUK &amp; MULAI</button>
+                    <p class="login-note">Masukkan nama panggilan untuk masuk. Tidak perlu akun atau password.</p>
+                </form>
+
+                <section class="online-lobby" id="onlineLobby" aria-live="polite" hidden>
+                    <p class="lobby-status" id="lobbyStatus">Menghubungkan ke server...</p>
+                    <div class="room-code-display" id="roomCodeDisplay" hidden>
+                        <span>KODE ROOM</span>
+                        <strong id="roomCodeValue"></strong>
+                        <button type="button" class="copy-code-button" id="copyRoomCode">SALIN KODE</button>
+                    </div>
+                    <button type="button" class="cancel-button" id="cancelOnline">BATAL</button>
+                </section>
+            </div>
+        </section>
+
+        <div id="gameScreen" hidden>
+            <header class="game-header">
+                <h1>STICKMAN ARENA</h1>
+                <p>2D Fighting Game</p>
+            </header>
+
+            <section class="arena">
+                <canvas id="gameCanvas"></canvas>
+            </section>
+
+            <section class="touch-controls" id="touchControls" aria-label="Kontrol layar sentuh">
+                <div class="touch-player" id="touchPlayerOne" data-player="1">
+                    <h2>P1</h2>
+                    <div class="touch-movement" aria-label="Gerak Player 1">
+                        <button type="button" class="touch-button" data-touch-player="p1" data-touch-action="left" data-touch-hold aria-label="Gerak kiri">←</button>
+                        <button type="button" class="touch-button" data-touch-player="p1" data-touch-action="right" data-touch-hold aria-label="Gerak kanan">→</button>
+                        <button type="button" class="touch-button touch-jump" data-touch-player="p1" data-touch-action="jump" aria-label="Lompat">LOMPAT</button>
+                    </div>
+                    <div class="touch-actions" aria-label="Serangan Player 1">
+                        <button type="button" class="touch-button touch-punch" data-touch-player="p1" data-touch-action="punch" aria-label="Pukul">PUKUL</button>
+                        <button type="button" class="touch-button touch-kick" data-touch-player="p1" data-touch-action="kick" aria-label="Tendang">TENDANG</button>
+                        <button type="button" class="touch-button touch-special" data-touch-player="p1" data-touch-action="special" aria-label="Jurus spesial">SPESIAL</button>
+                        <button type="button" class="touch-button touch-block" data-touch-player="p1" data-touch-action="block" data-touch-hold aria-label="Tahan untuk block">BLOCK</button>
+                    </div>
+                </div>
+
+                <div class="touch-player touch-player-two" id="touchPlayerTwo" data-player="2" hidden>
+                    <h2>P2</h2>
+                    <div class="touch-movement" aria-label="Gerak Player 2">
+                        <button type="button" class="touch-button" data-touch-player="p2" data-touch-action="left" data-touch-hold aria-label="Gerak kiri">←</button>
+                        <button type="button" class="touch-button" data-touch-player="p2" data-touch-action="right" data-touch-hold aria-label="Gerak kanan">→</button>
+                        <button type="button" class="touch-button touch-jump" data-touch-player="p2" data-touch-action="jump" aria-label="Lompat">LOMPAT</button>
+                    </div>
+                    <div class="touch-actions" aria-label="Serangan Player 2">
+                        <button type="button" class="touch-button touch-punch" data-touch-player="p2" data-touch-action="punch" aria-label="Pukul">PUKUL</button>
+                        <button type="button" class="touch-button touch-kick" data-touch-player="p2" data-touch-action="kick" aria-label="Tendang">TENDANG</button>
+                        <button type="button" class="touch-button touch-special" data-touch-player="p2" data-touch-action="special" aria-label="Jurus spesial">SPESIAL</button>
+                        <button type="button" class="touch-button touch-block" data-touch-player="p2" data-touch-action="block" data-touch-hold aria-label="Tahan untuk block">BLOCK</button>
+                    </div>
+                </div>
+                <p class="touch-hint">Tahan ← / → untuk bergerak dan BLOCK untuk bertahan. Ketuk tombol lain untuk menyerang.</p>
+            </section>
+
+            <section class="controls">
+                <div class="card p1">
+                    <h2>Player 1</h2>
+                    <ul>
+                        <li><kbd>A</kbd> <kbd>D</kbd> gerak</li>
+                        <li><kbd>W</kbd> lompat</li>
+                        <li><kbd>J</kbd> pukul</li>
+                        <li><kbd>K</kbd> tendang</li>
+                        <li><kbd>U</kbd> jurus spesial (meter penuh)</li>
+                        <li><kbd>S</kbd> tahan untuk block</li>
+                    </ul>
+                </div>
+                <div class="card p2">
+                    <h2>Player 2</h2>
+                    <ul>
+                        <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> gerak</li>
+                        <li><kbd>&uarr;</kbd> lompat</li>
+                        <li><kbd>L</kbd> pukul</li>
+                        <li><kbd>;</kbd> tendang</li>
+                        <li><kbd>O</kbd> jurus spesial (meter penuh)</li>
+                        <li><kbd>&darr;</kbd> tahan untuk block</li>
+                    </ul>
+                </div>
+                <div class="card tips">
+                    <h2>Tips</h2>
+                    <ul>
+                        <li>Pukul lalu langsung tendang = combo</li>
+                        <li>Block hanya efektif dari depan</li>
+                        <li>Tendang lebih sakit tapi lebih lambat</li>
+                        <li>Lompat bisa menghindari tendangan rendah</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/online-config.js"></script>
+    <script src="js/online.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
