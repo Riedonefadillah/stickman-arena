@@ -21,14 +21,14 @@ Mode online memerlukan server WebSocket Node.js yang berjalan terpisah dari host
 
 Pemain pertama memilih **Buat room** dan membagikan kode yang muncul. Pemain kedua memilih **Gabung dengan kode**.
 
-Untuk hosting server multiplayer dengan Render:
-1. Di dashboard Render, pilih **New > Blueprint** lalu hubungkan repository ini.
-2. Render akan membaca `render.yaml` dan membuat Web Service bernama `stickman-arena-server`.
-3. Pada environment variable `ALLOWED_ORIGINS`, isi origin frontend tanpa path atau garis miring di akhir, misalnya `https://nama-game.netlify.app`.
-4. Setelah deploy berhasil, cek `https://NAMA-SERVICE.onrender.com/health`.
-5. Ganti `window.STICKMAN_ONLINE_SERVER` di `js/online-config.js` dengan URL Render tadi, lalu deploy ulang frontend.
+Untuk hosting server multiplayer dengan Back4app:
+1. Buat **Container App** di Back4app dan hubungkan repository GitHub ini.
+2. Pilih branch yang akan di-deploy dan atur **Root Directory** ke `server`. Back4app akan menggunakan `server/Dockerfile`.
+3. Tambahkan environment variable `ALLOWED_ORIGINS` dengan origin frontend, tanpa path atau garis miring di akhir, misalnya `https://nama-game.pages.dev`.
+4. Deploy, lalu cek `https://URL-APP-BACK4APP/health`. Server membaca port dari `PORT` yang disediakan platform (fallback lokalnya `3001`).
+5. Setelah mendapatkan URL aplikasi, ganti nilai `window.STICKMAN_ONLINE_SERVER` di `js/online-config.js` dengan URL tersebut, lalu deploy ulang frontend.
 
-Gunakan URL backend `https://`; game akan menyambung lewat WebSocket aman (`wss://`). Jika memakai Render Free, service dapat tidur saat tidak digunakan dan memerlukan waktu singkat saat koneksi pertama.
+Gunakan URL backend `https://`; game akan menyambung lewat WebSocket aman (`wss://`).
 
 ## Mode
 - Solo vs CPU (mudah)
