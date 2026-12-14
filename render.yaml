@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: stickman-arena-server
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false

@@ -21,13 +21,14 @@ Mode online memerlukan server WebSocket Node.js yang berjalan terpisah dari host
 
 Pemain pertama memilih **Buat room** dan membagikan kode yang muncul. Pemain kedua memilih **Gabung dengan kode**.
 
-Untuk hosting publik dengan Fly.io:
-1. Ubah nilai `app` di `server/fly.toml` menjadi nama aplikasi unik, lalu pasang dan login ke `flyctl`.
-2. Dari folder `server/`, jalankan `fly launch --no-deploy`, lalu `fly secrets set ALLOWED_ORIGINS=https://nama-game.netlify.app` (ganti dengan origin frontend; tanpa path atau garis miring di akhir).
-3. Jalankan `fly deploy`, lalu cek `https://NAMA-APP.fly.dev/health`.
-4. Ganti `window.STICKMAN_ONLINE_SERVER` di `js/online-config.js` dengan `https://NAMA-APP.fly.dev`, lalu deploy ulang frontend.
+Untuk hosting server multiplayer dengan Render:
+1. Di dashboard Render, pilih **New > Blueprint** lalu hubungkan repository ini.
+2. Render akan membaca `render.yaml` dan membuat Web Service bernama `stickman-arena-server`.
+3. Pada environment variable `ALLOWED_ORIGINS`, isi origin frontend tanpa path atau garis miring di akhir, misalnya `https://nama-game.netlify.app`.
+4. Setelah deploy berhasil, cek `https://NAMA-SERVICE.onrender.com/health`.
+5. Ganti `window.STICKMAN_ONLINE_SERVER` di `js/online-config.js` dengan URL Render tadi, lalu deploy ulang frontend.
 
-Konfigurasi menjaga satu mesin tetap aktif agar room di memori tetap tersedia; penggunaan mesin Fly.io dapat dikenai biaya. Gunakan URL backend `https://`; game akan menyambung lewat WebSocket aman (`wss://`). Sinkronisasi ini ditujukan untuk pertandingan santai; koneksi berlatensi tinggi dapat terasa lambat.
+Gunakan URL backend `https://`; game akan menyambung lewat WebSocket aman (`wss://`). Jika memakai Render Free, service dapat tidur saat tidak digunakan dan memerlukan waktu singkat saat koneksi pertama.
 
 ## Mode
 - Solo vs CPU (mudah)
